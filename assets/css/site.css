@@ -509,7 +509,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ftr-top { display: grid; grid-template-columns: auto 1fr; gap: clamp(32px, 6vw, 104px); align-items: start; padding-bottom: clamp(48px, 6vw, 80px); border-bottom: 1px solid var(--line-dark); }
 .ftr-statement { margin-top: 18px; font: 400 clamp(24px, 2.6vw, 40px)/1.25 var(--display); max-width: 26ch; color: var(--ivory); }
 .ftr-grid { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 40px; padding-block: 56px; }
-.ftr-grid .label { margin-bottom: 18px; }
+/* FIX: .label is inline-flex; in the wider CTA column the button sat on the label's line. */
+.ftr-grid .label { display: flex; margin-bottom: 18px; }
 .ftr-links li { padding: 6px 0; }
 .ftr-links a, .ftr-line a { border-bottom: 1px solid transparent; transition: border-color .3s var(--ease); }
 .ftr-links a:hover, .ftr-line a:hover { border-color: var(--champagne); }
