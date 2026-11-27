@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contato e Agendamento | Fale com a Chácara das Fontes</title>
+  <link rel="stylesheet" href="https://use.typekit.net/vfb5njo.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css?v=11">
+  <script src="../assets/js/site.js?v=11" defer></script>
+</head>
+<body data-page="contato" data-root="../">
+<div data-slot="header"></div>
+
+<main id="conteudo">
+  <section class="page-hero">
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="label" data-reveal>Contato e agendamento</p>
+        <h1 class="h1 split">Seu evento inesquecível começa aqui!</h1>
+      </div>
+      <div class="page-hero-art">
+        <figure class="arch" data-reveal="clip"><img src="../assets/img/home-08.jpg" alt="Terraço com mesa e sofás ao ar livre" fetchpriority="high"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec s-light">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="label" data-reveal>Vamos conversar</p>
+        <h2 class="h2 split">Vamos conversar sobre o que você está prestes a celebrar?</h2>
+        <div class="howto" data-reveal>
+          <h3 class="h3">Como agendar</h3>
+          <p class="muted">Preencha o formulário abaixo e nos informe:</p>
+          <ul class="ticks">
+            <li>Tipo de evento</li><li>Número estimado de convidados</li><li>Data desejada</li><li>Estilo da celebração</li>
+          </ul>
+          <p>Com essas informações, elaboramos sua proposta personalizada.</p>
+        </div>
+        <div class="direct" data-reveal>
+          <div class="direct-item"><span class="k">Telefone</span><a class="v" href="tel:+5541998760846">(41) 99876-0846</a></div>
+          <div class="direct-item"><span class="k">Endereço</span><span class="v">Tv. São João, 45 – Almirante Tamandaré – PR</span></div>
+          <a class="link-arrow" href="#mapa">Ver no mapa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <!-- Original Elementor form: same 8 fields, labels, placeholders, required flags and "Enviar".
+           Usability change: "Celular (whatsapp)" uses type=tel (original: type=number), still required. -->
+      <form class="form" id="formulario" data-form novalidate data-reveal>
+        <p class="form-title">Preencha o formulário abaixo para receber sua proposta personalizada:</p>
+        <div class="form-grid">
+          <label class="fld"><span>Nome</span><input type="text" name="name" placeholder="Coloque seu nome aqui" autocomplete="name"><small class="fld-err" aria-live="polite"></small></label>
+          <label class="fld"><span>Email<b class="req" aria-hidden="true">*</b></span><input type="email" name="email" placeholder="Email" required autocomplete="email"><small class="fld-err" aria-live="polite"></small></label>
+          <label class="fld full"><span>Celular (whatsapp)<b class="req" aria-hidden="true">*</b></span><input type="tel" name="celular" placeholder="Número do celular" required autocomplete="tel" inputmode="tel"><small class="fld-err" aria-live="polite"></small></label>
+          <label class="fld full"><span>Tipo do evento</span><input type="text" name="tipo" placeholder="Aniversário, empresarial, casamento etc..."><small class="fld-err" aria-live="polite"></small></label>
+          <label class="fld full"><span>Quantidade estimada de convidados<b class="req" aria-hidden="true">*</b></span><input type="number" name="convidados" placeholder="Coloque a quantidade de pessoas aproximada..." required min="1" inputmode="numeric"><small class="fld-err" aria-live="polite"></small></label>
+          <label class="fld full"><span>Data desejada<b class="req" aria-hidden="true">*</b></span><input type="text" name="data" placeholder="Coloque a data que deseja realizar o evento" required><small class="fld-err" aria-live="polite"></small></label>
+          <label class="fld full"><span>Estilo da celebração desejado<b class="req" aria-hidden="true">*</b></span><input type="text" name="estilo" placeholder="Adicione aqui o estilo que deseja para o evento" required><small class="fld-err" aria-live="polite"></small></label>
+          <label class="fld full"><span>Demais informações</span><textarea name="mensagem" placeholder="Adicione demais informações que sejam importantes"></textarea><small class="fld-err" aria-live="polite"></small></label>
+        </div>
+        <div class="form-foot">
+          <small><b class="req" style="color:var(--bronze)">*</b> Campos obrigatórios</small>
+          <button class="btn btn-solid" type="submit"><span>Enviar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <p class="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Map (original: Google Maps embed of "Tv. São João, 45") -->
+  <section class="map-sec" id="mapa" aria-label="Mapa">
+    <iframe class="map-frame" title="Mapa: Tv. São João, 45, Almirante Tamandaré, PR" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=Tv.%20S%C3%A3o%20Jo%C3%A3o%2C%2045%20-%20Almirante%20Tamandar%C3%A9%20-%20PR&t=m&z=13&output=embed&iwloc=near"></iframe>
+    <div class="map-card">
+      <p class="label">Como chegar</p>
+      <p style="font:400 26px/1.25 var(--display);color:var(--ivory)">Tv. São João, 45 – Almirante Tamandaré – PR</p>
+      <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query=Tv.%20S%C3%A3o%20Jo%C3%A3o%2C%2045%20-%20Almirante%20Tamandar%C3%A9%20-%20PR" target="_blank" rel="noopener">Abrir no Maps <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<div data-slot="footer"></div>
+</body>
+</html>
