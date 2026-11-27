@@ -1,11 +1,20 @@
 /* Chácara da Fonte, final prototype (Stage 04 reinvention).
    Shared components (header, menu, footer, mobile dock, Maria chat, cookie banner) + interactions.
-   Prototype only: no data is sent anywhere. Not production code. */
+   Data sent: only the Maria chat, to the existing Chácara da Fonte CRM (same API contract as the original
+   widget https://chacara-crm.vercel.app/widget.js). The contact form does not send anything in the static prototype. */
 (function () {
   "use strict";
   var doc = document, root = doc.documentElement, body = doc.body;
   var R = body.getAttribute("data-root") || "./";
   var page = body.getAttribute("data-page") || "home";
+  /* Site settings. The WordPress theme prints window.CF_SITE from the Customizer; the static prototype uses these defaults. */
+  var CF = window.CF_SITE || {};
+  var TEL = CF.tel || "+5541998760846", TEL_TXT = CF.telText || "(41) 99876-0846";
+  var WA = "https://wa.me/" + (CF.whatsapp || "5541998760846");   // WhatsApp confirmed by the user, 2026-11-27
+  var ADDR = CF.address || "Tv. São João, 45 – Almirante Tamandaré – PR";
+  var MARIA = { api: String(CF.mariaApi || "https://chacara-crm.vercel.app").replace(/\/+$/, ""),
+                org: CF.mariaOrg || "chacara-da-fonte-5488c6" };
+  var SUF = CF.wp ? "" : "index.html";   // WordPress uses pretty permalinks (/o-local/)
   var store = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   // Motion is ON by default (user decision, 2026-11-26), even when the OS asks for reduced motion.
@@ -15,14 +24,15 @@
   var forceMotion = store.get("cf-motion") !== "off";
   if (forceMotion) root.classList.add("force-motion");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches && !forceMotion;
-  var U = { home: R + "index.html", local: R + "o-local/index.html", eventos: R + "eventos/index.html",
-            contato: R + "contato/index.html", olivia: R + "fotos-evento-olivia/index.html" };
+  var U = { home: R + SUF, local: R + "o-local/" + SUF, eventos: R + "eventos/" + SUF,
+            contato: R + "contato/" + SUF, olivia: R + "fotos-evento-olivia/" + SUF };
   var MAPS = "https://www.google.com/maps/search/?api=1&query=Tv.%20S%C3%A3o%20Jo%C3%A3o%2C%2045%20-%20Almirante%20Tamandar%C3%A9%20-%20PR";
   function cur(p) { return (page === p || (p === "eventos" && page === "olivia")) ? ' aria-current="page"' : ""; }
   var ICON = {
     arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
     chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/></svg>',
   };
+  var waLink = function (cls) { return '<a class="' + cls + '" href="' + WA + '" target="_blank" rel="noopener">WhatsApp ' + ICON.arrow + '</a>'; };
 
   /* ================= Shared components ================= */
   var header =
@@ -49,8 +59,9 @@
         '</ol></nav>' +
         '<div class="menu-aside">' +
           '<p class="label">Contato</p>' +
-          '<p>Tv. São João, 45 – Almirante Tamandaré – PR</p>' +
-          '<p><a href="tel:+5541998760846">(41) 99876-0846</a></p>' +
+          '<p>' + ADDR + '</p>' +
+          '<p><a href="tel:' + TEL + '">' + TEL_TXT + '</a></p>' +
+          '<p>' + waLink("link-arrow") + '</p>' +
           '<a class="btn btn-solid" href="' + U.contato + '"><span>Agendar espaço</span>' + ICON.arrow + '</a>' +
         '</div>' +
       '</div>' +
@@ -69,12 +80,13 @@
             '<li><a href="' + U.home + '">Início</a></li><li><a href="' + U.local + '">O local</a></li>' +
             '<li><a href="' + U.eventos + '">Eventos</a></li><li><a href="' + U.contato + '">Contato</a></li></ul></div>' +
           '<div><p class="label">Contato</p>' +
-            '<p class="ftr-line"><span>Endereço:</span> Tv. São João, 45 – Almirante Tamandaré – PR</p>' +
-            '<p class="ftr-line"><span>Telefone:</span> <a href="tel:+5541998760846">(41) 99876-0846</a></p>' +
+            '<p class="ftr-line"><span>Endereço:</span> ' + ADDR + '</p>' +
+            '<p class="ftr-line"><span>Telefone:</span> <a href="tel:' + TEL + '">' + TEL_TXT + '</a></p>' +
+            '<p class="ftr-line">' + waLink("link-arrow") + '</p>' +
             '<a class="link-arrow" href="' + MAPS + '" target="_blank" rel="noopener">Abrir no Maps ' + ICON.arrow + '</a></div>' +
           '<div class="ftr-cta"><p class="label">Agende</p><a class="btn btn-solid" href="' + U.contato + '"><span>Agendar espaço</span>' + ICON.arrow + '</a></div>' +
         '</div>' +
-        '<div class="ftr-bottom"><p>Copyright © 2026 Todos os direitos reservados CHÁCARA DA FONTE</p><p class="ftr-proto">Protótipo de design.</p></div>' +
+        '<div class="ftr-bottom"><p>Copyright © 2026 Todos os direitos reservados CHÁCARA DA FONTE</p>' + (CF.wp ? '' : '<p class="ftr-proto">Protótipo de design.</p>') + '</div>' +
       '</div>' +
     '</footer>';
 
@@ -94,8 +106,10 @@
           '<label class="fld"><span>Seu nome</span><input type="text" placeholder="Como podemos te chamar?" autocomplete="name"></label>' +
           '<label class="fld"><span>Seu WhatsApp</span><input type="tel" placeholder="(41) 99999-9999" autocomplete="tel"></label>' +
           '<button class="btn btn-solid btn-block" type="submit"><span>Começar conversa</span></button>' +
-          '<p class="maria-note">Só usamos pra falar do seu evento.</p><p class="maria-proto" hidden>Protótipo: a conversa real é feita pelo widget Maria no site publicado.</p></form>' +
-        '<form class="maria-compose" onsubmit="return false"><input type="text" placeholder="Mensagem" aria-label="Mensagem"><button type="submit" aria-label="Enviar">' + ICON.arrow + '</button></form>' +
+          '<p class="maria-err" role="alert"></p>' +
+          '<p class="maria-note">Só usamos pra falar do seu evento.</p></form>' +
+        '<div class="maria-log" aria-live="polite" hidden><div class="maria-typing" hidden><i></i><i></i><i></i></div></div>' +
+        '<form class="maria-compose" hidden><input type="text" placeholder="Mensagem" aria-label="Mensagem" autocomplete="off"><button type="submit" aria-label="Enviar">' + ICON.arrow + '</button></form>' +
       '</div>' +
       '<button class="maria-launch" type="button" aria-label="Abrir conversa" aria-expanded="false" data-maria-open>' + ICON.chat + '</button>' +
     '</div>' +
@@ -341,6 +355,8 @@
       var bad = null;
       f.querySelectorAll("input, textarea").forEach(function (inp) { if (!check(inp) && !bad) bad = inp; });
       if (bad) { bad.focus(); status.className = "form-status is-err"; status.textContent = "Revise os campos destacados."; return; }
+      // WordPress theme: the form has a real action (admin-post.php), so submit it after validation.
+      if (f.getAttribute("action")) { status.className = "form-status"; status.textContent = "Enviando…"; f.submit(); return; }
       status.className = "form-status is-ok";
       status.textContent = "Tudo certo! Protótipo: o envio está desativado. No site publicado, a solicitação segue para a equipe da chácara.";
     });
@@ -351,12 +367,100 @@
   var launch = maria.querySelector(".maria-launch");
   function setChat(open) {
     panel.hidden = !open; launch.setAttribute("aria-expanded", String(open)); body.classList.toggle("chat-open", open);
-    if (open) { teaser.hidden = true; var i = panel.querySelector("input"); i && i.focus(); }
+    if (open) { teaser.hidden = true; chatLoad(); focusChat(); }
   }
   doc.querySelectorAll("[data-maria-open]").forEach(function (b) { b.addEventListener("click", function () { setChat(panel.hidden); }); });
   maria.querySelector(".maria-close").addEventListener("click", function () { setChat(false); });
   maria.querySelector(".maria-x").addEventListener("click", function () { teaser.hidden = true; store.set("cf-teaser", "1"); });
-  maria.querySelector("[data-maria-form]").addEventListener("submit", function (e) { e.preventDefault(); maria.querySelector(".maria-proto").hidden = false; });
+
+  /* Live conversation. Mirrors the original widget: POST /api/chat/session (session + history) and
+     POST /api/chat/enviar (synchronous reply). Same localStorage keys, so a conversation started on the
+     original widget continues here on the same domain. Texts below are the original widget's texts. */
+  var GREETING = "Oi! 😊 me conta, o que você tá pensando em celebrar?";
+  var KEY = "chacara_session_" + MARIA.org;
+  var ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+             set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var chat = { id: ls.get(KEY), nome: ls.get(KEY + "_nome"), tel: ls.get(KEY + "_tel"), loaded: false };
+  var reg = maria.querySelector("[data-maria-form]"), regErr = reg.querySelector(".maria-err");
+  var regName = reg.querySelector("input[type=text]"), regTel = reg.querySelector("input[type=tel]");
+  var log = maria.querySelector(".maria-log"), typing = log.querySelector(".maria-typing");
+  var compose = maria.querySelector(".maria-compose"), msgIn = compose.querySelector("input"), sendBtn = compose.querySelector("button");
+  var sub = maria.querySelector(".maria-sub"), SUB = sub.textContent;
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) { var r = (Math.random() * 16) | 0; return (c === "x" ? r : (r & 3) | 8).toString(16); });
+  }
+  function normTel(v) { var d = String(v || "").replace(/\D/g, ""); if (d.indexOf("55") === 0 && d.length > 11) d = d.slice(2); return (d.length < 10 || d.length > 11) ? null : "55" + d; }
+  function mask(v) {
+    var d = String(v).replace(/\D/g, "").slice(0, 11);
+    if (d.length <= 2) return d;
+    if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+    return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+  }
+  function hhmm(d) { return (d ? new Date(d) : new Date()).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); }
+  function bubble(who, text, time) {
+    var m = doc.createElement("div"); m.className = "maria-msg is-" + who; m.textContent = text;
+    if (who !== "note") { var t = doc.createElement("span"); t.className = "maria-time"; t.textContent = time || hhmm(); m.appendChild(t); }
+    log.insertBefore(m, typing); log.scrollTop = log.scrollHeight;
+  }
+  function showChat() { reg.hidden = true; log.hidden = false; compose.hidden = false; }
+  function focusChat() { setTimeout(function () { (reg.hidden ? msgIn : regName).focus(); }, 60); }
+  function lock(on) { msgIn.disabled = on; sendBtn.disabled = on; }
+  function dots(on) { typing.hidden = !on; sub.textContent = on ? "digitando…" : SUB; if (on) log.scrollTop = log.scrollHeight; }
+  function post(path, data) {
+    return fetch(MARIA.api + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.erro || r.status); return d; }); });
+  }
+  function chatLoad() {
+    if (chat.loaded) return; chat.loaded = true;
+    post("/api/chat/session", { org: MARIA.org, sessionId: chat.id || undefined })
+      .then(function (d) {
+        if (d.sessionId) { chat.id = d.sessionId; ls.set(KEY, chat.id); }
+        var h = d.history || [];
+        h.forEach(function (m) { bubble(m.autor === "lead" ? "lead" : "agent", m.conteudo, m.enviada_em ? hhmm(m.enviada_em) : undefined); });
+        return h.length;
+      })
+      .catch(function (e) { console.error("[maria] sessão", e); return 0; })
+      .then(function (n) {
+        // Without an id, every network failure would orphan the previous conversation (original widget behaviour).
+        if (!chat.id) { chat.id = uuid(); ls.set(KEY, chat.id); }
+        if (n) { showChat(); } else if (chat.tel) { showChat(); bubble("agent", GREETING); }
+        if (!panel.hidden) focusChat();
+      });
+  }
+  function reply(text) {
+    var parts = String(text).split(/\n{2,}/).map(function (p) { return p.trim(); }).filter(Boolean);
+    (function next(i) {
+      if (i >= parts.length) { dots(false); lock(false); msgIn.focus(); return; }
+      bubble("agent", parts[i]);
+      if (i + 1 < parts.length) { dots(true); setTimeout(function () { next(i + 1); }, 700); } else next(i + 1);
+    })(0);
+  }
+  function send(text) {
+    bubble("lead", text); lock(true); dots(true);
+    post("/api/chat/enviar", { org: MARIA.org, sessionId: chat.id, conteudo: text, nome: chat.nome || undefined, telefone: chat.tel || undefined })
+      .then(function (d) {
+        if (d.pausada || (d.handoff && !d.resposta)) { dots(false); lock(false); bubble("note", "Uma pessoa do nosso time continua daqui com você. Já já respondem 🙂"); return; }
+        dots(false); reply(d.resposta || "");
+      })
+      .catch(function (e) { console.error("[maria] envio", e); dots(false); lock(false); bubble("note", "Não consegui enviar agora. Tenta de novo em instantes, por favor 🙏"); });
+  }
+  regTel.addEventListener("input", function () { regTel.value = mask(regTel.value); });
+  reg.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nome = regName.value.trim(), tel = normTel(regTel.value);
+    if (!nome) { regErr.textContent = "Como podemos te chamar?"; regName.focus(); return; }
+    if (!tel) { regErr.textContent = "Confere o WhatsApp com o DDD, por favor."; regTel.focus(); return; }
+    regErr.textContent = ""; chat.nome = nome; chat.tel = tel;
+    ls.set(KEY + "_nome", nome); ls.set(KEY + "_tel", tel);
+    showChat(); bubble("agent", GREETING); focusChat();
+  });
+  compose.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = msgIn.value.trim(); if (!t || msgIn.disabled) return;
+    msgIn.value = ""; send(t);
+  });
   // FIX: one Esc press closed the photo viewer AND the chat at the same time; now it closes only the top layer.
   doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !e.defaultPrevented && !panel.hidden) setChat(false); });
   if (!store.get("cf-teaser")) setTimeout(function () { if (panel.hidden) teaser.hidden = false; }, 3500);
