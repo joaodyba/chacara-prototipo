@@ -22,9 +22,6 @@
   var ICON = {
     arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
     chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/></svg>',
-    fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M14 8h3V4.5h-3c-2.5 0-4 1.6-4 4V11H7.5v3.5H10V21h3.5v-6.5H16l.6-3.5h-3.1V8.8c0-.5.3-.8.5-.8z"/></svg>',
-    tw: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M20 7.2c-.6.3-1.2.4-1.9.5.7-.4 1.2-1 1.4-1.8-.6.4-1.3.6-2.1.8a3.3 3.3 0 00-5.6 3A9.3 9.3 0 015 6.3a3.3 3.3 0 001 4.4c-.5 0-1-.2-1.5-.4 0 1.6 1.1 2.9 2.6 3.2-.5.1-1 .2-1.5.1.4 1.3 1.6 2.3 3.1 2.3A6.6 6.6 0 014 17.3 9.3 9.3 0 0019 9.4v-.4c.4-.3.8-.7 1-1.8z"/></svg>',
-    yt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M21 8.2a2.5 2.5 0 00-1.8-1.8C17.7 6 12 6 12 6s-5.7 0-7.2.4A2.5 2.5 0 003 8.2 26 26 0 002.6 12c0 1.3.1 2.6.4 3.8a2.5 2.5 0 001.8 1.8C6.3 18 12 18 12 18s5.7 0 7.2-.4a2.5 2.5 0 001.8-1.8c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10.2 14.6V9.4l4.7 2.6-4.7 2.6z"/></svg>'
   };
 
   /* ================= Shared components ================= */
@@ -75,11 +72,6 @@
             '<p class="ftr-line"><span>Endereço:</span> Tv. São João, 45 – Almirante Tamandaré – PR</p>' +
             '<p class="ftr-line"><span>Telefone:</span> <a href="tel:+5541998760846">(41) 99876-0846</a></p>' +
             '<a class="link-arrow" href="' + MAPS + '" target="_blank" rel="noopener">Abrir no Maps ' + ICON.arrow + '</a></div>' +
-          '<div><p class="label">Redes</p><div class="social">' +
-            /* Original icons have no destination; kept as in the original (see README "Contradictions and gaps"). */
-            '<span class="social-i" role="img" aria-label="Facebook">' + ICON.fb + '</span>' +
-            '<span class="social-i" role="img" aria-label="Twitter">' + ICON.tw + '</span>' +
-            '<span class="social-i" role="img" aria-label="Youtube">' + ICON.yt + '</span></div></div>' +
           '<div class="ftr-cta"><p class="label">Agende</p><a class="btn btn-solid" href="' + U.contato + '"><span>Agendar espaço</span>' + ICON.arrow + '</a></div>' +
         '</div>' +
         '<div class="ftr-bottom"><p>Copyright © 2026 Todos os direitos reservados CHÁCARA DA FONTE</p><p class="ftr-proto">Protótipo de design.</p></div>' +
