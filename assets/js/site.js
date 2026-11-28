@@ -369,6 +369,9 @@
     panel.hidden = !open; launch.setAttribute("aria-expanded", String(open)); body.classList.toggle("chat-open", open);
     if (open) { teaser.hidden = true; chatLoad(); focusChat(); }
   }
+  // Contact links follow the config (CF_SITE), so changing the phone in WordPress updates them all.
+  doc.querySelectorAll("[data-tel]").forEach(function (a) { a.setAttribute("href", "tel:" + TEL); });
+  doc.querySelectorAll("[data-wa]").forEach(function (a) { a.setAttribute("href", WA); });
   doc.querySelectorAll("[data-maria-open]").forEach(function (b) { b.addEventListener("click", function () { setChat(panel.hidden); }); });
   maria.querySelector(".maria-close").addEventListener("click", function () { setChat(false); });
   maria.querySelector(".maria-x").addEventListener("click", function () { teaser.hidden = true; store.set("cf-teaser", "1"); });
