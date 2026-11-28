@@ -405,6 +405,13 @@
     log.insertBefore(m, typing); log.scrollTop = log.scrollHeight;
   }
   function showChat() { reg.hidden = true; log.hidden = false; compose.hidden = false; }
+  function offlineNote() {
+    var m = doc.createElement("div"); m.className = "maria-msg is-note";
+    m.appendChild(doc.createTextNode("No momento não consigo responder por aqui. Fale com a gente no WhatsApp: "));
+    var a = doc.createElement("a"); a.href = WA; a.target = "_blank"; a.rel = "noopener"; a.textContent = TEL_TXT;
+    m.appendChild(a);
+    log.insertBefore(m, typing); log.scrollTop = log.scrollHeight;
+  }
   function focusChat() { setTimeout(function () { (reg.hidden ? msgIn : regName).focus(); }, 60); }
   function lock(on) { msgIn.disabled = on; sendBtn.disabled = on; }
   function dots(on) { typing.hidden = !on; sub.textContent = on ? "digitando…" : SUB; if (on) log.scrollTop = log.scrollHeight; }
@@ -421,11 +428,12 @@
         h.forEach(function (m) { bubble(m.autor === "lead" ? "lead" : "agent", m.conteudo, m.enviada_em ? hhmm(m.enviada_em) : undefined); });
         return h.length;
       })
-      .catch(function (e) { console.error("[maria] sessão", e); return 0; })
+      .catch(function (e) { console.error("[maria] sessão", e); chat.offline = true; return 0; })
       .then(function (n) {
         // Without an id, every network failure would orphan the previous conversation (original widget behaviour).
         if (!chat.id) { chat.id = uuid(); ls.set(KEY, chat.id); }
-        if (n) { showChat(); } else if (chat.tel) { showChat(); bubble("agent", GREETING); }
+        if (chat.offline) { showChat(); if (!n) bubble("agent", GREETING); offlineNote(); lock(true); }
+        else if (n) { showChat(); } else if (chat.tel) { showChat(); bubble("agent", GREETING); }
         if (!panel.hidden) focusChat();
       });
   }
